@@ -1,49 +1,77 @@
 {
-  "fetched_at": "2026-11-26T12:27:54.775828+00:00",
+  "fetched_at": "2026-12-01T15:07:32.152169+00:00",
   "repositories": [
+    {
+      "name": "omascribe",
+      "description": "Offline meeting recorder, bilingual live transcription, and a Markdown notebook with automatic local AI minutes.",
+      "html_url": "https://github.com/EazyLee30/omascribe",
+      "homepage": "https://omascribe.eazylee.si/",
+      "pushed_at": "2026-12-01T15:00:44Z",
+      "language": "Rust",
+      "fork": false,
+      "archived": false,
+      "stargazers_count": 0,
+      "size": 17661
+    },
     {
       "name": "eazylee30.github.io",
       "description": null,
       "html_url": "https://github.com/EazyLee30/eazylee30.github.io",
       "homepage": null,
-      "pushed_at": "2026-11-26T09:29:53Z",
+      "pushed_at": "2026-12-01T03:49:00Z",
       "language": "HTML",
       "fork": false,
       "archived": false,
-      "stargazers_count": 0
+      "stargazers_count": 0,
+      "size": 36078
     },
     {
       "name": "EazyLee30",
       "description": "readme",
       "html_url": "https://github.com/EazyLee30/EazyLee30",
       "homepage": null,
-      "pushed_at": "2026-11-26T08:25:43Z",
+      "pushed_at": "2026-11-30T08:30:47Z",
       "language": null,
       "fork": false,
       "archived": false,
-      "stargazers_count": 0
+      "stargazers_count": 0,
+      "size": 405
+    },
+    {
+      "name": "spatial-dock-panel",
+      "description": "Desktop companion for SpatialDock, a 3DoF workspace for Rokid AR glasses",
+      "html_url": "https://github.com/EazyLee30/spatial-dock-panel",
+      "homepage": null,
+      "pushed_at": "2026-11-30T00:26:10Z",
+      "language": null,
+      "fork": false,
+      "archived": false,
+      "stargazers_count": 0,
+      "size": 27
     },
     {
       "name": "aiui-immersive-3dof",
       "description": "A field-tested agent skill for immersive Rokid AIUI: fixed-eye 3DoF, CJK pixel typography, temple controls, synchronized demos, and release workflows.",
       "html_url": "https://github.com/EazyLee30/aiui-immersive-3dof",
       "homepage": null,
-      "pushed_at": "2026-11-24T02:10:19Z",
+      "pushed_at": "2026-11-29T18:14:06Z",
       "language": "JavaScript",
       "fork": false,
       "archived": false,
-      "stargazers_count": 2
+      "stargazers_count": 4,
+      "size": 3552
     },
     {
-      "name": "omascribe",
-      "description": "Offline meeting recorder, bilingual live transcription, and a Markdown notebook with automatic local AI minutes.",
-      "html_url": "https://github.com/EazyLee30/omascribe",
-      "homepage": "https://omascribe.eazylee.si/",
-      "pushed_at": "2026-11-06T21:24:39Z",
-      "language": "Rust",
+      "name": "spatial-dock-screens",
+      "description": "Community custom screen store for SpatialDock Panel",
+      "html_url": "https://github.com/EazyLee30/spatial-dock-screens",
+      "homepage": null,
+      "pushed_at": "2026-11-29T17:53:32Z",
+      "language": "Python",
       "fork": false,
       "archived": false,
-      "stargazers_count": 0
+      "stargazers_count": 0,
+      "size": 1061
     },
     {
       "name": "biotrip-fliggy-hackathon",
@@ -54,7 +82,8 @@
       "language": "TypeScript",
       "fork": false,
       "archived": false,
-      "stargazers_count": 0
+      "stargazers_count": 0,
+      "size": 25883
     },
     {
       "name": "omaberry",
@@ -65,7 +94,8 @@
       "language": "JavaScript",
       "fork": false,
       "archived": false,
-      "stargazers_count": 3
+      "stargazers_count": 3,
+      "size": 24361
     },
     {
       "name": "whooper-2.0",
@@ -76,7 +106,8 @@
       "language": "TypeScript",
       "fork": false,
       "archived": false,
-      "stargazers_count": 108
+      "stargazers_count": 108,
+      "size": 20990
     },
     {
       "name": "berrybrowser-cjk",
@@ -87,7 +118,8 @@
       "language": "Python",
       "fork": false,
       "archived": false,
-      "stargazers_count": 0
+      "stargazers_count": 0,
+      "size": 13829
     },
     {
       "name": "reberry",
@@ -98,7 +130,8 @@
       "language": "HTML",
       "fork": false,
       "archived": false,
-      "stargazers_count": 8
+      "stargazers_count": 8,
+      "size": 665
     },
     {
       "name": "venue-booking-audit-skill",
@@ -109,7 +142,8 @@
       "language": "Python",
       "fork": false,
       "archived": false,
-      "stargazers_count": 0
+      "stargazers_count": 0,
+      "size": 100
     },
     {
       "name": "muse-charm",
@@ -120,7 +154,8 @@
       "language": "C",
       "fork": false,
       "archived": false,
-      "stargazers_count": 19
+      "stargazers_count": 19,
+      "size": 5773
     },
     {
       "name": "luck-ring",
@@ -131,7 +166,8 @@
       "language": "Swift",
       "fork": false,
       "archived": false,
-      "stargazers_count": 0
+      "stargazers_count": 0,
+      "size": 29217
     },
     {
       "name": "whooper",
@@ -142,7 +178,8 @@
       "language": null,
       "fork": false,
       "archived": false,
-      "stargazers_count": 1
+      "stargazers_count": 1,
+      "size": 36
     },
     {
       "name": "whooper-privacy",
@@ -153,7 +190,8 @@
       "language": null,
       "fork": false,
       "archived": false,
-      "stargazers_count": 0
+      "stargazers_count": 0,
+      "size": 2
     },
     {
       "name": "xfxmd",
@@ -164,7 +202,8 @@
       "language": "TypeScript",
       "fork": false,
       "archived": false,
-      "stargazers_count": 0
+      "stargazers_count": 0,
+      "size": 147
     },
     {
       "name": "gpt-image2-gallery",
@@ -175,7 +214,8 @@
       "language": "CSS",
       "fork": false,
       "archived": false,
-      "stargazers_count": 0
+      "stargazers_count": 0,
+      "size": 2458
     },
     {
       "name": "xfxcode-project",
@@ -186,7 +226,8 @@
       "language": null,
       "fork": false,
       "archived": false,
-      "stargazers_count": 0
+      "stargazers_count": 0,
+      "size": 634
     },
     {
       "name": "shadow-mirror",
@@ -197,7 +238,8 @@
       "language": null,
       "fork": false,
       "archived": false,
-      "stargazers_count": 0
+      "stargazers_count": 0,
+      "size": 0
     },
     {
       "name": "edcbook-caster",
@@ -208,7 +250,8 @@
       "language": "Python",
       "fork": false,
       "archived": false,
-      "stargazers_count": 6
+      "stargazers_count": 6,
+      "size": 105312
     },
     {
       "name": "xalibre-zh",
@@ -219,7 +262,8 @@
       "language": "Python",
       "fork": false,
       "archived": false,
-      "stargazers_count": 1
+      "stargazers_count": 1,
+      "size": 6621
     },
     {
       "name": "location-voting-app",
@@ -230,7 +274,8 @@
       "language": "TypeScript",
       "fork": false,
       "archived": false,
-      "stargazers_count": 1
+      "stargazers_count": 1,
+      "size": 1434
     },
     {
       "name": "EBYZ",
@@ -241,7 +286,8 @@
       "language": "TypeScript",
       "fork": false,
       "archived": false,
-      "stargazers_count": 3
+      "stargazers_count": 3,
+      "size": 69655
     }
   ]
 }

@@ -4,15 +4,15 @@ The homepage follows the compact navigation, pixel typography and restrained int
 
 ## Editing and publishing
 
-`content/site.json` contains translated site copy. `content/projects.json` contains the curated gallery, its links, media choices and translated summaries. `scripts/build_site.py` builds nine column pages and three homepages. It converts existing Simplified Chinese article/contact pages to Traditional Chinese with OpenCC, protecting code blocks from translation.
+`content/site.json` contains translated site copy. `content/projects.json` contains curated overrides (custom links, media choices and translated summaries) plus an `exclude` list for non-project repositories. `scripts/build_site.py` builds nine column pages and three homepages, automatically discovering any remaining non-fork, non-archived, non-excluded public repositories. It converts existing Simplified Chinese article/contact pages to Traditional Chinese with OpenCC, protecting code blocks from translation.
 
-Install `requirements-site.txt`, then run `python3 scripts/build_site.py`. Preview with `python3 -m http.server 8765 --bind 127.0.0.1` in this repository. GitHub Pages builds on commits and the existing deployment schedule. Source content, scripts, tests and drafts are excluded from its static artifact. GitHub credentials are used only by the build.
+Install `requirements-site.txt`, then run `python3 scripts/build_site.py`. Preview with `python3 -m http.server 8765 --bind 127.0.0.1` in this repository. GitHub Pages builds on commits, manual dispatch, and a lightweight daily schedule. Source content, scripts, tests and drafts are excluded from its static artifact. GitHub credentials are used only by the build.
 
 ## Works
 
-The gallery includes eighteen substantive public repositories. Fifteen use real README artwork or project logos; three use locally authored diagrams of documented functions. [Artwork provenance](assets/projects/SOURCES.md) records the sources. Every card has a single 16:9 media stage, with complete banners contained inside it. Cards take their natural height, preventing an extra photo or device demo from leaving an empty neighboring card.
+The gallery currently includes twenty curated public repositories — sixteen using real README artwork or project logos and four using locally authored diagrams of documented functions — plus automatic discovery of any newly published public repositories not in `exclude`. [Artwork provenance](assets/projects/SOURCES.md) records the sources. Every card has a single 16:9 media stage, with complete banners contained inside it; auto-discovered repositories without custom artwork render a theme-reactive typographic cover. Cards take their natural height, preventing an extra photo or device demo from leaving an empty neighboring card.
 
-The browser refreshes public repository metadata on entry, on returning to the page and every five minutes while visible. It updates dates and language and sorts cards by the actual last push. API failures retain the saved public snapshot. New repositories can be added to `content/projects.json` with suitable artwork. The contribution calendar uses GitHub's actual dated contribution cells and counts, refreshed during deployment.
+The browser refreshes public repository metadata on entry, on returning to the page and every five minutes while visible. It updates dates and language, inserts fallback cards for newly published non-excluded public repositories, hides forked/archived/excluded entries, and sorts cards by the actual last push. Private repositories stay excluded. API failures retain the saved public snapshot. Optional custom artwork and trilingual copy can be added to `content/projects.json` at any time. The contribution calendar uses GitHub's actual dated contribution cells and counts, refreshed during deployment.
 
 ## Navigation
 

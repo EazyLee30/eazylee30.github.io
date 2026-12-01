@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="460" viewBox="0 0 1440 460" role="img" aria-labelledby="title desc">
+<title id="title">SpatialDock Panel — Your desk, around your head.</title>
+<desc id="desc">The desktop control panel for SpatialDock on Rokid AR glasses. A clear forward view surrounded by outline-only screens: todos on the left, Codex on the right, system widgets and AI limits on top, a Stream Deck below.</desc>
+<defs>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#1f3a26" stroke-opacity=".55"/></pattern>
+  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#40ff5e" stop-opacity=".10"/><stop offset="1" stop-color="#40ff5e" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1440" height="460" fill="#0b0d0c"/>
+<rect x="720" width="720" height="460" fill="url(#grid)"/>
+<path d="M64 56h1312M64 404h1312" stroke="#1d2b21"/>
+<text x="66" y="38" fill="#6f9a7a" font-family="sans-serif" font-size="12" letter-spacing="3">ROKID GLASSES · 3DOF · DESKTOP COMPANION</text>
+
+<g transform="translate(64 84)">
+  <rect width="78" height="78" rx="18" fill="#0f1a12" stroke="#2a4a33"/>
+  <g fill="none" stroke="#40ff5e" stroke-linecap="round">
+    <circle cx="39" cy="39" r="25" stroke-opacity=".35" stroke-width="2"/>
+    <circle cx="39" cy="39" r="15" stroke-opacity=".6" stroke-width="2"/>
+    <path d="M39 39 58 22" stroke-width="3"/>
+  </g>
+  <circle cx="39" cy="39" r="4" fill="#40ff5e"/>
+</g>
+<text x="162" y="140" fill="#eef0f1" font-family="sans-serif" font-size="58" font-weight="600" letter-spacing="-2">SpatialDock Panel</text>
+<text x="68" y="224" fill="#dfe8e1" font-family="serif" font-size="38">Your desk, around your head.</text>
+<text x="68" y="270" fill="#dfe8e1" font-family="serif" font-size="38">The view ahead stays clear.</text>
+<text x="70" y="326" fill="#86a990" font-family="sans-serif" font-size="16">Arrange screens, Deck keys and widgets for your Rokid glasses from your Mac or PC.</text>
+
+<g transform="translate(790 70)" fill="none" stroke-linejoin="round">
+  <rect x="0" y="0" width="560" height="320" fill="url(#glow)" stroke="none"/>
+  <!-- centre clear -->
+  <rect x="200" y="104" width="160" height="104" rx="6" stroke="#2a4a33" stroke-dasharray="4 5"/>
+  <text x="280" y="160" fill="#4d7a59" font-family="sans-serif" font-size="11" letter-spacing="2" text-anchor="middle">CLEAR</text>
+  <!-- top: clock + widgets -->
+  <rect x="150" y="14" width="260" height="70" rx="6" stroke="#40ff5e" stroke-opacity=".9"/>
+  <text x="168" y="58" fill="#40ff5e" font-family="monospace" font-size="30">16:57</text>
+  <text x="272" y="40" fill="#8fd9a0" font-family="monospace" font-size="10">CPU 23%</text>
+  <path d="M272 58l10-6 10 3 10-9 10 4 10-7 10 5 12-4" stroke="#40ff5e" stroke-width="1.5"/>
+  <circle cx="354" cy="44" r="2.2" fill="#40ff5e"/>
+  <text x="272" y="76" fill="#8fd9a0" font-family="monospace" font-size="10">MEM 11.0/16G</text>
+  <!-- top left: AI limits -->
+  <rect x="0" y="14" width="136" height="70" rx="6" stroke="#40ff5e" stroke-opacity=".6"/>
+  <text x="12" y="34" fill="#8fd9a0" font-family="monospace" font-size="10">CODEX 5h  16%</text>
+  <path d="M12 42h112" stroke="#285a35"/><path d="M12 42h18" stroke="#40ff5e" stroke-width="2"/>
+  <text x="12" y="62" fill="#8fd9a0" font-family="monospace" font-size="10">CLAUDE wk 42%</text>
+  <path d="M12 70h112" stroke="#285a35"/><path d="M12 70h47" stroke="#40ff5e" stroke-width="2"/>
+  <!-- left: todo -->
+  <rect x="0" y="100" width="180" height="112" rx="6" stroke="#40ff5e" stroke-opacity=".75"/>
+  <text x="12" y="120" fill="#40ff5e" font-family="sans-serif" font-size="11" letter-spacing="1">TODO · 3</text>
+  <g stroke="#2f6b3e"><rect x="12" y="130" width="156" height="20" rx="3"/><rect x="12" y="156" width="156" height="20" rx="3"/><rect x="12" y="182" width="156" height="20" rx="3"/></g>
+  <g fill="#8fd9a0"><circle cx="22" cy="140" r="1.6"/><circle cx="31" cy="140" r="1.1" opacity=".6"/><circle cx="38" cy="137" r=".9" opacity=".4"/><circle cx="44" cy="142" r=".8" opacity=".3"/></g>
+  <!-- right: codex -->
+  <rect x="380" y="100" width="180" height="112" rx="6" stroke="#40ff5e" stroke-opacity=".75"/>
+  <text x="392" y="120" fill="#40ff5e" font-family="sans-serif" font-size="11" letter-spacing="1">CODEX · RUNNING</text>
+  <path d="M392 136h120M392 150h96M392 164h132M392 178h80" stroke="#2f6b3e" stroke-width="3" stroke-linecap="round"/>
+  <rect x="392" y="188" width="70" height="16" rx="3" stroke="#40ff5e" stroke-opacity=".8"/>
+  <!-- bottom: deck -->
+  <g stroke="#40ff5e">
+    <rect x="150" y="232" width="260" height="84" rx="8" stroke-opacity=".5"/>
+    <rect x="164" y="244" width="50" height="50" rx="9" stroke-opacity=".9"/><rect x="224" y="244" width="50" height="50" rx="9" stroke-opacity=".9"/>
+    <rect x="284" y="244" width="50" height="50" rx="9" stroke-opacity=".9"/><rect x="344" y="244" width="50" height="50" rx="9" stroke-opacity=".9" stroke-width="2"/>
+  </g>
+  <g fill="none" stroke="#8fd9a0" stroke-width="1.6"><circle cx="189" cy="269" r="10"/><path d="M241 262h16v14h-16z"/><circle cx="309" cy="269" r="10"/><circle cx="309" cy="269" r="4"/><path d="M361 262l8 7-8 7"/></g>
+</g>
+<text x="68" y="434" fill="#7ea488" font-family="sans-serif" font-size="11" letter-spacing="1.5">MACOS · WINDOWS</text>
+<text x="268" y="434" fill="#7ea488" font-family="sans-serif" font-size="11" letter-spacing="1.5">OUTLINE-ONLY HUD</text>
+<text x="500" y="434" fill="#7ea488" font-family="sans-serif" font-size="11" letter-spacing="1.5">SHAREABLE SCREENS</text>
+<text x="1376" y="434" fill="#40ff5e" font-family="sans-serif" font-size="12" text-anchor="end">SpatialDock Panel</text>
+</svg>

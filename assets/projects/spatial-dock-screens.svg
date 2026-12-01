@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" fill="none">
+  <g stroke="currentColor" stroke-width="2" opacity=".18">
+    <path d="M70 96h690v412H70zM70 218h690M70 386h690M272 96v412M558 96v412"/>
+  </g>
+  <g stroke="currentColor" stroke-width="3">
+    <rect x="292" y="236" width="246" height="132" rx="8" stroke-dasharray="7 7"/>
+    <rect x="292" y="118" width="246" height="82" rx="8"/>
+    <path d="m320 176 28-20 26 11 30-25 32 18 32-24 40 16"/>
+    <rect x="92" y="236" width="160" height="132" rx="8"/>
+    <path d="M118 272h18m18 0h72M118 302h18m18 0h56M118 332h18m18 0h64"/>
+    <rect x="578" y="236" width="160" height="132" rx="8"/>
+    <path d="M604 274h108M604 302h82M604 334h108" stroke-width="2"/>
+    <rect x="604" y="324" width="66" height="18" rx="3"/>
+    <rect x="292" y="406" width="52" height="52" rx="8"/>
+    <rect x="357" y="406" width="52" height="52" rx="8"/>
+    <rect x="422" y="406" width="52" height="52" rx="8"/>
+    <rect x="486" y="406" width="52" height="52" rx="8"/>
+    <rect x="850" y="138" width="356" height="330" rx="10"/>
+    <path d="M850 194h356"/>
+    <circle cx="882" cy="166" r="5"/><circle cx="904" cy="166" r="5"/><circle cx="926" cy="166" r="5"/>
+    <path d="M884 242h148M908 276h218M908 310h176M908 344h242M884 378h112M884 426h288"/>
+    <path d="M838 302H774m18-14-18 14 18 14" stroke-dasharray="6 5"/>
+  </g>
+  <g fill="currentColor" font-family="monospace" font-size="18" letter-spacing="2">
+    <text x="345" y="309">CLEAR VIEW</text>
+    <text x="954" y="172">.SDSCREEN</text>
+    <text x="884" y="454">JSON · NO CODE</text>
+    <text x="92" y="544">3DOF SURROUND</text>
+    <text x="850" y="544">WIDGET STORE</text>
+  </g>
+  <text x="70" y="600" fill="currentColor" opacity=".5" font-family="monospace" font-size="19" letter-spacing="3">SPATIALDOCK SCREENS / .SDSCREEN · AGENT SKILL · STORE</text>
+</svg>

@@ -293,6 +293,9 @@ html.picker-open { overflow:hidden; }
 .work-media-screenshot img { object-fit:contain; }
 .work-media-logo { flex-direction:column; gap:9px; padding:22px; color:var(--text); }
 .work-media-logo img { width:58px; height:58px; object-fit:contain; }
+.work-media-auto { flex-direction:column; gap:10px; padding:24px; text-align:center; color:var(--text); background-image:linear-gradient(to right,color-mix(in srgb,var(--border) 35%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--border) 35%,transparent) 1px,transparent 1px); background-size:28px 28px; }
+.repo-cover-badge { display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border:1px solid var(--border); background:var(--bg); color:var(--accent); }
+.repo-cover-badge .icon { width:20px; height:20px; }
 .repo-cover-title { font:500 clamp(23px,3vw,36px)/1.1 Geist,sans-serif; letter-spacing:-.045em; }
 .repo-cover-caption { font:9px/1.5 JetBrains,monospace; color:var(--muted); letter-spacing:.06em; }
 @media(max-width:600px) {

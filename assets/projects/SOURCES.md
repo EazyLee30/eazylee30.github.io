@@ -2,10 +2,11 @@
 
 The gallery uses public repository artwork from EazyLee30. Cards link to their
 repositories; project descriptions come from the corresponding README files.
-Reviewed on 2026-11-26.
+Reviewed on 2026-12-01.
 
 | Local asset | Source |
 | --- | --- |
+| spatial-dock-panel.svg | [spatial-dock-panel/assets/banner.svg](https://github.com/EazyLee30/spatial-dock-panel/blob/main/assets/banner.svg) |
 | aiui-immersive-3dof.png | [aiui-immersive-3dof/docs/assets/banner.png](https://github.com/EazyLee30/aiui-immersive-3dof/blob/main/docs/assets/banner.png) |
 | omascribe.svg | [omascribe/assets/banner.svg](https://github.com/EazyLee30/omascribe/blob/main/assets/banner.svg) |
 | biotrip.webp | [biotrip-fliggy-hackathon/public/brand/readme-banner.webp](https://github.com/EazyLee30/biotrip-fliggy-hackathon/blob/main/public/brand/readme-banner.webp) |
@@ -22,9 +23,12 @@ Reviewed on 2026-11-26.
 | xalibre.png | [xalibre-zh/images/1.png](https://github.com/EazyLee30/xalibre-zh/blob/main/images/1.png) |
 | ebyz.png | [EBYZ/assets/screenshots/home-hero.png](https://github.com/EazyLee30/EBYZ/blob/main/assets/screenshots/home-hero.png) |
 
-Three locally authored SVG covers illustrate functions documented by the
+Four locally authored SVG covers illustrate functions documented by the
 repositories, rather than imitating application screenshots:
 
+- spatial-dock-screens.svg: 3DoF surround workspace widgets and declarative
+  `.sdscreen` JSON templates, from
+  [spatial-dock-screens](https://github.com/EazyLee30/spatial-dock-screens).
 - prompt-gallery.svg: prompt browsing, output previews and copying, from
   [gpt-image2-gallery](https://github.com/EazyLee30/gpt-image2-gallery).
 - edcbook-caster.svg: computer-to-e-ink casting and touch control, from
@@ -33,5 +37,8 @@ repositories, rather than imitating application screenshots:
   [location-voting-app](https://github.com/EazyLee30/location-voting-app).
 
 The EDCBook Caster card links to the actual demonstration listed in its README.
-XFXCode's public repository distributes releases and documentation; its card
-labels the repository as GitHub rather than presenting it as application source.
+SpatialDock Panel and XFXCode distribute releases and documentation in public
+repositories; their cards label the repository as GitHub rather than presenting
+it as application source. Newly published public repositories not yet listed in
+`content/projects.json` automatically render with a theme-reactive typographic
+cover until curated artwork is added.

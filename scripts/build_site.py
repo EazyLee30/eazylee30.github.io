@@ -22,7 +22,7 @@ def refresh_github():
             request=urllib.request.Request(f'https://api.github.com/users/{OWNER}/repos?per_page=100&sort=pushed&page={page}',headers=headers)
             batch=json.load(urllib.request.urlopen(request,timeout=15)); rows.extend(batch)
             if len(batch)<100: break
-        fields=['name','description','html_url','homepage','pushed_at','language','fork','archived','stargazers_count']
+        fields=['name','description','html_url','homepage','pushed_at','language','fork','archived','stargazers_count','size']
         public=[{k:r.get(k) for k in fields} for r in rows if not r.get('private')]
         path.write_text(json.dumps({'fetched_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'repositories':public},ensure_ascii=False,indent=2)+'\n')
     except Exception as error:
@@ -56,8 +56,12 @@ def site_menu(locale, route):
     overview={'en':{'works':'All works','writing':'All writing','workout':'Workout overview'},'zh-CN':{'works':'全部作品','writing':'全部文章','workout':'训练主页'},'zh-TW':{'works':'全部作品','writing':'全部文章','workout':'訓練首頁'}}[locale]
     work_rows=link(overview['works'],d['prefix']+'/works/','grid','works projects 作品',route=='works/')
     snapshot=ROOT/'assets/data/github.json'
-    repos={r['name']:r for r in json.loads(snapshot.read_text())['repositories']} if snapshot.exists() else {}
-    for project in sorted(PROJECTS,key=lambda p:repos.get(p['name'],{}).get('pushed_at') or '',reverse=True):
+    if snapshot.exists():
+        repo_list=json.loads(snapshot.read_text())['repositories']
+        menu_projects=resolve_projects(repo_list)
+    else:
+        menu_projects=PROJECTS
+    for project in menu_projects:
         title=project['title'];title=title.get(locale,title.get('en')) if isinstance(title,dict) else title
         url=project.get('visit') or f'https://github.com/{OWNER}/{project["name"]}'
         if project['name']=='reberry':url={'en':'/reberry/','zh-CN':'/reberry/zh-CN/','zh-TW':'/reberry/zh-TW/'}[locale]
@@ -113,7 +117,7 @@ def share_metadata(locale, route='', title='EazyLee'):
 def page(locale,body,route='',journal=False,title='EazyLee'):
     d=LOCALES[locale];head_filter='<svg width="0" height="0" class="avatar-filters" aria-hidden="true"><defs><filter id="header-avatar-ink" color-interpolation-filters="sRGB"><feColorMatrix type="luminanceToAlpha" result="shade"/><feComponentTransfer in="shade" result="line"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer><feComposite in="line" in2="SourceAlpha" operator="in" result="glyph"/><feFlood class="portrait-tint" result="ink"/><feComposite in="ink" in2="glyph" operator="in"/></filter></defs></svg>';alts=''.join(f'<link rel="alternate" hreflang="{k}" href="https://eazylee.xyz{v["prefix"]}/{route}">' for k,v in LOCALES.items())
     return f'''<!DOCTYPE html>
-<html lang="{locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)}</title>{share_metadata(locale,route,title)}<meta name="description" content="{esc(d['subtitle'])}"><link rel="canonical" href="https://eazylee.xyz{d['prefix']}/{route}">{alts}<link rel="alternate" hreflang="x-default" href="https://eazylee.xyz/{route}"><script src="/assets/js/theme.js?v=20261012e"></script><script defer src="/assets/js/portfolio.js?v=20261012e"></script><script defer src="/assets/js/hero-field.js?v=20261012h"></script><script defer src="/assets/js/mobile-nav.js?v=20261012e"></script><script defer src="/assets/js/site-menu.js?v=20261012k"></script><script type="module" src="/assets/js/avatar-turn.js?v=20261012e"></script><link rel="stylesheet" href="/assets/css/main.css?v=20261015a"><link rel="stylesheet" href="/assets/css/portfolio.css?v=20261012e"></head>
+<html lang="{locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)}</title>{share_metadata(locale,route,title)}<meta name="description" content="{esc(d['subtitle'])}"><link rel="canonical" href="https://eazylee.xyz{d['prefix']}/{route}">{alts}<link rel="alternate" hreflang="x-default" href="https://eazylee.xyz/{route}"><script src="/assets/js/theme.js?v=20261012e"></script><script defer src="/assets/js/portfolio.js?v=20261201a"></script><script defer src="/assets/js/hero-field.js?v=20261012h"></script><script defer src="/assets/js/mobile-nav.js?v=20261012e"></script><script defer src="/assets/js/site-menu.js?v=20261012k"></script><script type="module" src="/assets/js/avatar-turn.js?v=20261012e"></script><link rel="stylesheet" href="/assets/css/main.css?v=20261015a"><link rel="stylesheet" href="/assets/css/portfolio.css?v=20261201a"></head>
 <body class="{'journal-page' if journal else 'home-page'}"><a class="skip-link" href="#main-content">{d['skip']}</a>{head_filter}{header(locale,route)}{body}</body></html>'''
 def device():
     keys=''.join(f'<rect x="{154+c*19}" y="{154+r*14}" width="15" height="9" rx="2"/>' for r in range(4) for c in range(7))
@@ -156,8 +160,9 @@ def home(locale,entries,repos):
         links=(f'<a class="inline-link" href="{esc(visit)}">{d["visit"]} {arrow()}</a>' if visit else '')+f'<a class="inline-link" href="{esc(url)}">{icon("github")}{d["source"]} {arrow()}</a>'
         display={'reberry':'reberry','muse-charm':'Muse Charm','whooper-2.0':'Whooper'}[name]
         cards.append(f'<article class="work-card reveal">{art}<div class="work-card-copy"><h3>{display}</h3><p>{desc}</p><div class="project-links">{links}</div></div></article>')
-    others=''.join(f'<a class="other-work" href="{esc(url)}"><span><strong>{name}</strong><small>{desc}</small></span>{arrow()}</a>' for name,desc,url in [('xfxmd',d['xfxmd'],'https://md.shxfx.top/'),('Image prompt gallery',d['gallery'],'https://eazylee.xyz/gpt-image2-gallery/'),(d['stock'],d['stockDesc'],'/stock/cn/')])
-    recent=sorted([r for r in repos if not r['fork'] and not r['archived'] and r['name'] not in [OWNER,'eazylee30.github.io','whooper-privacy']],key=lambda r:r['pushed_at'] or '',reverse=True)[:4]
+    others=''.join(f'<a class="other-work" href="{esc(url)}"><span><strong>{name}</strong><small>{desc}</small></span>{arrow()}</a>' for name,desc,url in [('xfxmd',d['xfxmd'],'https://md.shxfx.top/'),('Image prompt gallery',d['gallery'],'https://eazylee.xyz/gpt-image2-gallery/')])
+    excluded=set(load_projects_config()[1])
+    recent=sorted([r for r in repos if not r.get('private') and not r.get('fork') and not r.get('archived') and r['name'] not in excluded],key=lambda r:r.get('pushed_at') or '',reverse=True)[:4]
     rows=''.join(f'<a class="activity-row" href="{esc(r["html_url"])}"><span>{icon("github")}<span><strong>{esc(r["name"])}</strong><small>{esc(r.get("description") or "")}</small></span></span><time datetime="{esc(r["pushed_at"])}">{r["pushed_at"][:10].replace("-",".")}</time>{arrow()}</a>' for r in recent)
     xhs={'en':'Xiaohongshu','zh-CN':'小红书','zh-TW':'小紅書'}[locale]
     social=''.join(f'<a href="{url}"><span class="social-label">{icon(mark)}{label}</span>{arrow()}</a>' for mark,label,url in [('x','X / Twitter','https://x.com/0xEzLee'),('instagram','Instagram','https://www.instagram.com/0xeazylee/'),('github','GitHub',git),('linkedin','LinkedIn','https://www.linkedin.com/in/eazylee/'),('xiaohongshu',xhs,'https://xhslink.cn/o/3dyQZAFo5xL'),('wechat',d['wechat'],p+'/wechat/official/'),('channels',d['channels'],p+'/wechat/channels/')])
@@ -244,21 +249,109 @@ def heatmap(locale):
     width=((datetime.date.fromisoformat(days[-1]['date'])-start).days//7+1)*14
     return f'<section class="contribution-section"><div class="section-heading"><h2>{d["heatmap"]}</h2><a class="inline-link" href="https://github.com/{OWNER}">{icon("github")}GitHub {arrow()}</a></div><div class="contribution-scroll"><svg viewBox="0 0 {width} 100" role="img" aria-label="{esc(d["heatmap"])}">'+''.join(rects)+f'</svg></div><div class="contribution-caption"><time>{days[0]["date"]} — {days[-1]["date"]}</time><span>{sum(day["count"] for day in days)} contributions</span></div></section>'
 
-PROJECTS=json.loads((ROOT/'content/projects.json').read_text())
+DEFAULT_EXCLUDED_REPOS=('EazyLee30','eazylee30.github.io','whooper-privacy','shadow-mirror')
+ACRONYMS={'ai':'AI','api':'API','ar':'AR','vr':'VR','ui':'UI','ux':'UX','cli':'CLI','sdk':'SDK','llm':'LLM','mcp':'MCP','iot':'IoT','gps':'GPS','cjk':'CJK','ios':'iOS','macos':'macOS','ide':'IDE','3dof':'3DoF','6dof':'6DoF','esp32':'ESP32','ble':'BLE','ocr':'OCR','asr':'ASR','tts':'TTS','svg':'SVG','pdf':'PDF','gpt':'GPT'}
+EMPTY_REPO_DESC={'en':'Public repository on GitHub.','zh-CN':'GitHub 上的公开仓库。','zh-TW':'GitHub 上的公開儲存庫。'}
+_OPENCC_TW=None
+
+def _to_tw(text):
+    global _OPENCC_TW
+    if _OPENCC_TW is None: _OPENCC_TW=OpenCC('s2twp')
+    return _OPENCC_TW.convert(text)
+
+def _parse_projects_config(raw):
+    if isinstance(raw,dict):
+        return list(raw.get('projects') or []),list(raw.get('exclude') or DEFAULT_EXCLUDED_REPOS)
+    return list(raw),list(DEFAULT_EXCLUDED_REPOS)
+
+PROJECTS,EXCLUDED_REPOS=_parse_projects_config(json.loads((ROOT/'content/projects.json').read_text()))
+
+def load_projects_config(root=None):
+    path=(root or ROOT)/'content/projects.json'
+    if path.exists():
+        return _parse_projects_config(json.loads(path.read_text()))
+    return list(PROJECTS),list(EXCLUDED_REPOS)
+
+def humanize_repo_name(name):
+    parts=[p for p in re.split(r'[-_]+',str(name)) if p]
+    if not parts: return str(name)
+    words=[]
+    for part in parts:
+        low=part.lower()
+        if low in ACRONYMS: words.append(ACRONYMS[low])
+        elif any(c.isupper() for c in part): words.append(part)
+        else: words.append(part.capitalize())
+    return ' '.join(words)
+
+def normalize_visit(url, repo_name=None):
+    value=str(url or '').strip()
+    if not value or any(ch.isspace() for ch in value): return None
+    if not value.startswith(('http://','https://')): return None
+    if repo_name and value.rstrip('/')==f'https://github.com/{OWNER}/{repo_name}': return None
+    return value
+
+def auto_descriptions(description):
+    text=str(description or '').strip()
+    if not text: return dict(EMPTY_REPO_DESC)
+    tw=_to_tw(text) if re.search(r'[\u4e00-\u9fff]',text) else text
+    return {'en':text,'zh-CN':text,'zh-TW':tw}
+
+def is_empty_placeholder(repo):
+    return repo.get('size')==0 and not str(repo.get('description') or '').strip()
+
+def resolve_projects(repos, projects=None, excluded=None):
+    if projects is None or excluded is None:
+        cfg_projects,cfg_excluded=load_projects_config()
+        if projects is None: projects=cfg_projects
+        if excluded is None: excluded=cfg_excluded
+    excluded_set=set(excluded)
+    curated={p['name']:p for p in projects}
+    known={r['name']:r for r in repos if r.get('name') and not r.get('private')}
+    resolved=[]
+    for name,repo in known.items():
+        if repo.get('private') or repo.get('fork') or repo.get('archived') or name in excluded_set: continue
+        if name in curated:
+            item=dict(curated[name])
+            fallback=auto_descriptions(repo.get('description'))
+            desc=dict(fallback)
+            if isinstance(item.get('description'),dict): desc.update(item['description'])
+            item['description']=desc
+            item.setdefault('title',humanize_repo_name(name))
+            resolved.append(item)
+        else:
+            if is_empty_placeholder(repo): continue
+            lang=repo.get('language') or 'GitHub'
+            item={
+                'name':name,
+                'title':humanize_repo_name(name),
+                'cover':'auto',
+                'strap':f'{lang.upper()} · {OWNER}/{name}',
+                'description':auto_descriptions(repo.get('description')),
+                'auto':True,
+            }
+            visit=normalize_visit(repo.get('homepage'),name)
+            if visit: item['visit']=visit
+            resolved.append(item)
+    return sorted(resolved,key=lambda p:(known[p['name']].get('pushed_at') or '',p['name']),reverse=True)
 
 def column_masthead(locale,key):
     svg=(ROOT/'assets/art/eazylee-wordmark.svg').read_text()
     return f'<div class="column-masthead"><a class="column-wordmark" href="{LOCALES[locale]["prefix"]}/" aria-label="EazyLee">{svg}</a><span class="column-label">{esc(LOCALES[locale][key])}</span></div>'
 
 def project_media(project):
-    title=esc(project['title']);name=project['name'];cover=project.get('cover','banner');media=project['media'];url=f'https://github.com/{OWNER}/{name}'
-    if cover=='diagram':
-        visual=(ROOT/f'assets/projects/{media}').read_text()
-    elif cover=='logo':
-        visual=f'<img src="/assets/projects/{media}" alt="" loading="lazy" decoding="async"><span class="repo-cover-title">{title}</span><span class="repo-cover-caption">{esc(project["strap"])}</span>'
+    title=esc(project['title']);name=project['name'];cover=project.get('cover','banner');media=project.get('media');url=f'https://github.com/{OWNER}/{name}'
+    media_path=ROOT/f'assets/projects/{media}' if media else None
+    if cover=='diagram' and media_path and media_path.exists():
+        visual=media_path.read_text()
+    elif cover=='logo' and media_path and media_path.exists():
+        visual=f'<img src="/assets/projects/{esc(media)}" alt="" loading="lazy" decoding="async"><span class="repo-cover-title">{title}</span><span class="repo-cover-caption">{esc(project.get("strap",""))}</span>'
+    elif media_path and media_path.exists():
+        visual=f'<img src="/assets/projects/{esc(media)}" alt="{title}" loading="lazy" decoding="async">'
     else:
-        visual=f'<img src="/assets/projects/{media}" alt="{title}" loading="lazy" decoding="async">'
-    return f'<a class="work-media work-media-{cover}" href="{url}" aria-label="{title} — GitHub">{visual}</a>'
+        cover='auto'
+        strap=esc(project.get('strap') or f'{OWNER}/{name}')
+        visual=f'<span class="repo-cover-badge" aria-hidden="true">{icon("github")}</span><span class="repo-cover-title">{title}</span><span class="repo-cover-caption">{strap}</span>'
+    return f'<a class="work-media work-media-{cover}" href="{esc(url)}" aria-label="{title} — GitHub">{visual}</a>'
 
 
 def _wnum(value):
@@ -356,18 +449,23 @@ def accountability(locale):
     return f'''<section class="workout-today nudge-club" data-workout data-state="loading" aria-labelledby="workout-question"><div class="nudge-main"><div class="nudge-meta"><span>THE TRAINING CLUB</span><time data-workout-date>—</time><span class="sr-only">Asia/Shanghai</span></div><h2 id="workout-question">{title}</h2><div class="nudge-stage" aria-hidden="true"><div class="wfig nudge-curl" data-art="bicep-curl" role="img" aria-label="Bicep curl · Workout Guide"><span class="wfig-loading" aria-hidden="true">…</span></div><div class="nudge-score"><span class="nudge-today-number" data-nudge-number>—</span><span>{'nudging today' if en else ('今天一起催' if tw else '今天一起催')}</span></div><div class="nudge-particles"></div></div><p class="workout-state" data-workout-state role="status">{d['workoutLoading']}</p><p class="workout-complete" data-workout-complete hidden>{d['workoutDone']}</p><div class="nudge-actions"><button class="workout-nudge" type="button" data-workout-nudge hidden>{d['workoutNudge']}</button></div><div class="workout-support sr-only"><strong data-workout-count>—</strong><span data-workout-rule hidden>{d['workoutRule']}</span></div><p class="workout-feedback" data-workout-feedback aria-live="polite"></p><div class="workout-freshness"><span data-workout-checked></span><button class="inline-link" type="button" data-workout-retry hidden>{d['workoutRetry']}</button></div></div><div class="nudge-history"><div class="nudge-history-head"><h3>{week}</h3><span data-nudge-week-total>—</span></div><div class="nudge-chart" data-nudge-chart aria-label="{'Daily nudges and workout records' if en else '每日催练与训练记录'}"><p>{d['workoutLoading']}</p></div><p class="nudge-day-detail" data-nudge-day-detail role="status"></p><div class="nudge-legend"><span><i></i>{'Workout recorded' if en else '已训练'}</span><span><i class="pending"></i>{'No workout yet' if en else '暂无训练'}</span><span>· {'Unknown' if en else '未知'} ?</span></div><div class="nudge-insight" data-nudge-insight></div><p class="nudge-data-note">{'Anonymous browser counts · Same-day association, not causation.' if en else ('按匿名瀏覽器去重 · 同日對照，不代表因果。' if tw else '按匿名浏览器去重 · 同日对照，不代表因果。')}</p></div></section>'''
 
 def build_columns(locale,repos):
-    d=LOCALES[locale];prefix=d['prefix'];known={r['name']:r for r in repos};cards=[]
-    ordered=sorted((p for p in PROJECTS if p['name'] in known and not known[p['name']].get('fork') and not known[p['name']].get('archived')),key=lambda p:known[p['name']].get('pushed_at') or '',reverse=True)
+    d=LOCALES[locale];prefix=d['prefix'];known={r['name']:r for r in repos if r.get('name') and not r.get('private')};cards=[]
+    curated_projects,excluded_repos=load_projects_config()
+    ordered=resolve_projects(repos,curated_projects,excluded_repos)
     for project in ordered:
         name=project['name'];title=project['title'];visit=project.get('visit');repo=known[name];date=(repo.get('pushed_at') or '')[:10]
         label='GitHub' if project.get('closed') else d['source']
         links=(f'<a class="inline-link" href="{esc(visit)}">{d["visit"]} {arrow()}</a>' if visit else '')+f'<a class="inline-link" href="https://github.com/{OWNER}/{name}">{icon("github")}{label} {arrow()}</a>'
         if project.get('demo'):links+=f'<a class="inline-link" href="{esc(project["demo"])}">'+{'en':'Demo','zh-CN':'演示','zh-TW':'示範'}[locale]+f' {arrow()}</a>'
-        cards.append(f'<article class="work-card reveal" data-project-name="{name}">{project_media(project)}<div class="work-card-copy"><div class="project-meta"><span data-project-language>{esc(repo.get("language") or ("Releases" if project.get("closed") else "Agent skill"))}</span><time datetime="{date}">{date}</time></div><h2>{esc(title)}</h2><p>{esc(project["description"][locale])}</p><div class="project-links">{links}</div></div></article>')
+        lang_label=repo.get('language') or ('Releases' if project.get('closed') else ('GitHub' if project.get('auto') else 'Agent skill'))
+        auto_attr=' data-auto-project="true"' if project.get('auto') else ''
+        cards.append(f'<article class="work-card reveal" data-project-name="{esc(name)}"{auto_attr}>{project_media(project)}<div class="work-card-copy"><div class="project-meta"><span data-project-language>{esc(lang_label)}</span><time datetime="{esc(date)}">{esc(date)}</time></div><h2>{esc(title)}</h2><p>{esc(project["description"][locale])}</p><div class="project-links">{links}</div></div></article>')
     foot=f'<footer class="site-footer"><a href="{prefix}/">eazylee</a><span>© {datetime.date.today().year}</span></footer>'
     fetched=json.loads((ROOT/'assets/data/github.json').read_text())['fetched_at'][:10]
     toolbar=f'<div class="works-toolbar"><span data-github-status>{d["updated"]} {fetched}</span><a class="inline-link" href="https://github.com/{OWNER}?tab=repositories">{d["more"]} {arrow()}</a></div>'
-    body=f'<main id="main-content" class="site-shell column-page works-page">{column_masthead(locale,"works")}<div class="column-heading"><h1>{d["works"]}</h1><p>{d["worksNote"]}</p></div>{heatmap(locale)}{toolbar}<div class="works-grid">'+''.join(cards)+f'</div>{foot}</main>'
+    works_config={'owner':OWNER,'excluded':list(excluded_repos),'labels':{'source':d['source'],'visit':d['visit'],'fallbackLang':'GitHub','emptyDesc':EMPTY_REPO_DESC[locale]}}
+    works_config_json=json.dumps(works_config,ensure_ascii=False).replace('<','\\u003c')
+    body=f'<main id="main-content" class="site-shell column-page works-page">{column_masthead(locale,"works")}<div class="column-heading"><h1>{d["works"]}</h1><p>{d["worksNote"]}</p></div>{heatmap(locale)}{toolbar}<div class="works-grid">'+''.join(cards)+f'</div><script type="application/json" id="works-config">{works_config_json}</script>{foot}</main>'
     save(prefix.lstrip('/')+('/' if prefix else '')+'works/index.html',page(locale,body,'works/',title='Works · EazyLee'))
     rows=''.join(f'<a class="writing-row reveal" href="{prefix}/archive/{slug}.html"><time datetime="2026-05-06">2026.05.06</time><h2>{d[key]}</h2>{arrow()}</a>' for slug,key in [('cliproxy-design','article1'),('nas-stack','article2')])
     reberry_route={'en':'/reberry/','zh-CN':'/reberry/zh-CN/','zh-TW':'/reberry/zh-TW/'}[locale]
@@ -407,6 +505,8 @@ def main():
     for locale in LOCALES: home(locale,entries,repos);build_columns(locale,repos)
     from build_mosaico import build as build_mosaico
     mosaico_count=build_mosaico(ROOT)
+    curated_projects,_=load_projects_config()
+    resolved_works=resolve_projects(repos,curated_projects)
     print(f'Built Mosaico section with {mosaico_count} articles.')
-    print(f'Built 3 homepages and 9 column pages; {len(PROJECTS)} project covers. Journal sources are retained.')
+    print(f'Built 3 homepages and 9 column pages; {len(resolved_works)} works ({len(curated_projects)} curated). Journal sources are retained.')
 if __name__=='__main__': main()
