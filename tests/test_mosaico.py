@@ -31,7 +31,7 @@ class MosaicoTests(unittest.TestCase):
         self.assertIn('href="/mosaico/2026-10-23-test/"', index)
         self.assertIn('Claw &amp; Ideas', article)
         self.assertIn('<strong>Verified</strong>', article)
-        self.assertIn('https://eazylee.xyz/mosaico/2026-10-23-test/', article)
+        self.assertIn('https://eazylee.si/mosaico/2026-10-23-test/', article)
         self.assertIn('href="#result"', article)
 
     def test_drafts_and_removed_articles_preserve_other_assets(self):

@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import markdown
 
-CANONICAL = 'https://eazylee.xyz'
+CANONICAL = 'https://eazylee.si'
 TITLE = 'Mosaico 手记'
 DESCRIPTION = '记录 ESP-Mosaico 的固件、应用开发与实机实验。从遇到问题，到可重复的解决办法。'
 

@@ -67,7 +67,7 @@
   if (!copyNode) return;
   const copy = JSON.parse(copyNode.textContent);
   const feedback = document.querySelector('[data-share-feedback]');
-  const url = new URL(location.pathname + location.search, 'https://eazylee.xyz').href;
+  const url = new URL(location.pathname + location.search, 'https://eazylee.si').href;
   document.querySelector('[data-share-link]').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(url); feedback.textContent = copy[7]; }
     catch { feedback.textContent = url; }

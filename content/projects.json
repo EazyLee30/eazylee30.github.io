@@ -107,7 +107,7 @@
       "name": "reberry",
       "title": "reberry",
       "media": "reberry.svg",
-      "visit": "https://eazylee.xyz/reberry/",
+      "visit": "https://eazylee.si/reberry/",
       "description": {
         "en": "Restoring a BlackBerry Classic. Field notes, a reusable agent skill and a journal in three languages.",
         "zh-CN": "修复一部 BlackBerry Classic。留下修复笔记、可以复用的 Agent Skill，还有三语日志。",
@@ -162,7 +162,7 @@
       "title": "Image Prompt Gallery",
       "media": "prompt-gallery.svg",
       "cover": "diagram",
-      "visit": "https://eazylee.xyz/gpt-image2-gallery/",
+      "visit": "https://eazylee.si/gpt-image2-gallery/",
       "description": {
         "en": "A searchable image-prompt library with category filters, output previews and one-click copying. Synced from its upstream collection.",
         "zh-CN": "可以搜索、按分类筛选的图像提示词收藏，带效果预览和一键复制，并从上游集合自动同步。",
